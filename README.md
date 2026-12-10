@@ -99,10 +99,10 @@ http://<IP>:8666
 
 ---
 
-## 🔐 Flags esperadas (gabarito do organizador)
+## 🔐 Flags esperadas (gabarito)
 
 > [!WARNING]
-> **Spoiler!** Esta seção é destinada apenas a quem organiza o evento.
+> **Spoiler!** Aqui está todas as Flags!
 
 <details>
 <summary>🙈 Clique para revelar o gabarito</summary>
