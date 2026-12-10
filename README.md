@@ -1,66 +1,170 @@
-# CTF 6 — The Red Flag Protocol · by Saraiva Digital
+<div align="center">
 
-Laboratório educacional de CTF Web com seis desafios sequenciais, pontuação, validação de flags e dicas progressivas. As vulnerabilidades são intencionais e utilizam exclusivamente dados fictícios.
+# 🚩 CTF 6 - The Red Flag Protocol
 
-## Requisitos
-- Docker Engine + Docker Compose (ou Docker Desktop)
-- Navegador moderno
-- Opcional: Kali Linux com `ffuf` para o desafio de enumeração
+![Interface](ctf6-home.JPG)
 
-## Executar
+### Laboratório educacional de CTF Web · by **Saraiva Digital**
+
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-3.0-000000?logo=flask&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green)
+
+![Categoria](https://img.shields.io/badge/Categoria-Web-red)
+![Desafios](https://img.shields.io/badge/Desafios-6-orange)
+![Pontos](https://img.shields.io/badge/Pontos-1.100-success)
+![Uso](https://img.shields.io/badge/Uso-Educacional-blueviolet)
+
+*Seis desafios sequenciais · pontuação · validação de flags · dicas progressivas*
+
+[🚀 Começar](#-executar) · [🎯 Desafios](#-os-seis-desafios) · [🏆 Pontuação](#-pontuação) · [🛡️ Segurança](#️-observações-de-segurança) · [📄 Licença](#-licença)
+
+</div>
+
+---
+
+> [!NOTE]
+> As vulnerabilidades deste laboratório são **intencionais** e utilizam **exclusivamente dados fictícios**.
+
+## 📋 Índice
+
+- [📦 Requisitos](#-requisitos)
+- [🚀 Executar](#-executar)
+- [🎯 Os seis desafios](#-os-seis-desafios)
+- [🔐 Flags esperadas](#-flags-esperadas-gabarito-do-organizador)
+- [🏆 Pontuação](#-pontuação)
+- [🧪 Testes rápidos](#-testes-rápidos)
+- [🛡️ Observações de segurança](#️-observações-de-segurança)
+- [📄 Licença](#-licença)
+
+---
+
+## 📦 Requisitos
+
+| | Item | Obrigatório |
+|:-:|---|:-:|
+| 🐳 | Docker Engine + Docker Compose (ou Docker Desktop) | ✅ |
+| 🌐 | Navegador moderno | ✅ |
+| 🐉 | Kali Linux com `ffuf` (para o desafio de enumeração) | ➖ Opcional |
+
+---
+
+## 🚀 Executar
 
 ```bash
 docker compose up -d --build
 ```
 
-Acesse `http://localhost:8080`.
+Depois, acesse 👉 **http://SeuIP:8666** ou **http://localhost:8666**
 
-Para acompanhar os logs: `docker compose logs -f`
-Para parar: `docker compose down`
-Para reconstruir após alterações: `docker compose up -d --build`
+| Ação | Comando |
+|---|---|
+| 📜 Acompanhar logs | `docker compose logs -f` |
+| 🛑 Parar | `docker compose down` |
+| 🔄 Reconstruir após alterações | `docker compose up -d --build` |
 
-## Os seis desafios
+---
 
-1. **O Início!** — inspecione o código-fonte HTML e encontre o comentário com a primeira flag.
-2. **Gateway Oculto** — use enumeração de diretórios para encontrar `/hidden-gateway`.
-3. **Robôs Não Mentem** — consulte `/robots.txt` e siga o caminho indicado.
-4. **O Backup Esquecido** — leia `/backup/old-site.bak` e encontre a anotação sobre a API.
-5. **Acesso Quebrado** — enumere `/api/profile?id=1001` até `1006`. O registro `1006` contém a flag da etapa e a pista da etapa final.
-6. **A Porta Final** — acesse `/final-gate`, inspecione o código-fonte e siga o JavaScript carregado em `/static/js/final-gate.js` para encontrar a flag final.
+## 🎯 Os seis desafios
 
-## Flags esperadas (gabarito do organizador)
+| # | Desafio | Categoria | Objetivo |
+|:-:|---|:-:|---|
+| 1️⃣ | **O Início!** | 🔍 Recon | Inspecione o código-fonte HTML e encontre o comentário com a primeira flag. |
+| 2️⃣ | **Gateway Oculto** | 📂 Enumeração | Use enumeração de diretórios para encontrar `/hidden-gateway`. |
+| 3️⃣ | **Robôs Não Mentem** | 🤖 Recon | Consulte `/robots.txt` e siga o caminho indicado. |
+| 4️⃣ | **O Backup Esquecido** | 💾 Exposição | Leia `/backup/old-site.bak` e encontre a anotação sobre a API. |
+| 5️⃣ | **Acesso Quebrado** | 🔓 IDOR | Enumere `/api/profile?id=1001` até `1006`. O registro `1006` contém a flag da etapa e a pista da etapa final. |
+| 6️⃣ | **A Porta Final** | 👑 JavaScript | Acesse `/final-gate`, inspecione o código-fonte e siga o JS em `/static/js/final-gate.js` para encontrar a flag final. |
 
-- `CTF6{Primeira_Flag}`
-- `CTF6{Gateway_Encontrado}`
-- `CTF6{Robots_Expostos}`
-- `CTF6{Backup_Recuperado}`
-- `CTF6{Acesso_Indevido}`
-- `CTF6{Bom Trabalho!}`
-
-## Pontuação
-
-| Desafio | Pontos |
-|---|---:|
-| 1 | 100 |
-| 2 | 150 |
-| 3 | 150 |
-| 4 | 200 |
-| 5 | 200 |
-| 6 | 300 |
-| **Total** | **1.100** |
-
-Cada dica consultada reduz em 50 pontos a pontuação daquele desafio. O progresso é mantido na sessão do navegador. Use **Reiniciar campanha** para começar novamente.
-
-## Testes rápidos
-
-```bash
-curl http://localhost:8080/health
-curl http://localhost:8080/robots.txt
-curl 'http://localhost:8080/api/profile?id=1006'
-curl http://localhost:8080/final-gate
-curl http://localhost:8080/static/js/final-gate.js
+```text
+ [1] Início ──► [2] Gateway ──► [3] Robots ──► [4] Backup ──► [5] IDOR ──► [6] Porta Final 🏁
 ```
 
-## Observações de segurança
+---
 
-Este projeto foi feito para execução local e treinamento controlado. Não publique o serviço diretamente na internet. Para uma competição multiusuário real, implemente autenticação, armazenamento persistente, limitação de tentativas, proteção CSRF e isolamento por jogador/instância. A flag final está propositalmente no JavaScript público, pois este é o objetivo didático do último desafio.
+## 🔐 Flags esperadas (gabarito do organizador)
+
+> [!WARNING]
+> **Spoiler!** Esta seção é destinada apenas a quem organiza o evento.
+
+<details>
+<summary>🙈 Clique para revelar o gabarito</summary>
+
+| # | Flag |
+|:-:|---|
+| 1 | `CTF6{Primeira_Flag}` |
+| 2 | `CTF6{Gateway_Encontrado}` |
+| 3 | `CTF6{Robots_Expostos}` |
+| 4 | `CTF6{Backup_Recuperado}` |
+| 5 | `CTF6{Acesso_Indevido}` |
+| 6 | `CTF6{Bom Trabalho!}` |
+
+</details>
+
+---
+
+## 🏆 Pontuação
+
+| Desafio | Pontos | Dificuldade |
+|:-:|--:|:-:|
+| 1 | 100 | ⭐ |
+| 2 | 150 | ⭐⭐ |
+| 3 | 150 | ⭐⭐ |
+| 4 | 200 | ⭐⭐⭐ |
+| 5 | 200 | ⭐⭐⭐ |
+| 6 | 300 | ⭐⭐⭐⭐ |
+| **🏁 Total** | **1.100** | |
+
+> [!TIP]
+> 💡 Cada dica consultada reduz em **50 pontos** a pontuação daquele desafio.
+> 💾 O progresso é mantido na **sessão do navegador**.
+> 🔄 Use **Reiniciar campanha** para começar novamente.
+
+---
+
+## 🧪 Testes rápidos
+
+```bash
+curl http://<IP>:8666/health
+curl http://<IP>:8666/robots.txt
+curl http://<IP>:8666/api/profile?id=1006
+curl http://<IP>:8666/final-gate
+curl http://<IP>:8666/static/js/final-gate.js
+```
+
+---
+
+## 🛡️ Observações de segurança
+
+> [!CAUTION]
+> Este projeto foi feito para **execução local** e **treinamento controlado**.
+> **Não publique o serviço diretamente na internet.**
+
+Para uma competição multiusuário real, implemente:
+
+- 🔑 Autenticação
+- 🗄️ Armazenamento persistente
+- ⏱️ Limitação de tentativas (rate limiting)
+- 🛡️ Proteção CSRF
+- 📦 Isolamento por jogador/instância
+
+> [!IMPORTANT]
+> A flag final está propositalmente no JavaScript público, pois este é o objetivo didático do último desafio.
+
+---
+
+## 📄 Licença
+
+Distribuído sob a **Licença MIT**. Consulte o arquivo [`LICENSE`](LICENSE) para mais detalhes.
+
+> [!NOTE]
+> A licença cobre o código do laboratório. As vulnerabilidades são intencionais e destinadas apenas a fins educacionais, então use por sua conta e risco e somente em ambiente controlado.
+
+---
+
+<div align="center">
+
+**🚩 by [Saraiva Digital](#)**
+
+</div>
