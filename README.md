@@ -50,13 +50,29 @@
 
 ---
 
-## 🚀 Executar
+## 🚀 Instalação
+
+### 1️⃣ Baixe o projeto
+
+```bash
+git clone https://github.com/saraivadigital/ctf-6.git
+
+cd ctf-6
+```
+
+### 2️⃣ Inicie o container
 
 ```bash
 docker compose up -d --build
 ```
 
-Depois, acesse 👉 **http://SeuIP:8666** ou **http://localhost:8666**
+### 3️⃣ Acesse o laboratório
+
+Abra no navegador:
+
+```text
+http://<IP>:8666
+```
 
 | Ação | Comando |
 |---|---|
