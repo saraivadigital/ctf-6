@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080811">
+<!-- CTF6 ETAPA 01: CTF6{Primeira_Flag} | O gateway escondido aguarda em /hidden-gateway. -->
+<title>CTF 6 | The Red Flag Protocol · by Saraiva Digital</title>
+<style>
+:root{--bg:#080811;--panel:#121222;--line:#30243d;--red:#ff3155;--pink:#f34dba;--muted:#aaa8bd;--text:#f5f2fa;--green:#65ddb0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#4a1748 0,transparent 45%),var(--bg);color:var(--text);font:16px/1.55 Inter,Segoe UI,Arial,sans-serif}
+.hero{width:100%;overflow:hidden;background:#130d25}.hero img{display:block;width:100%;height:auto}
+main{max-width:1240px;margin:0 auto 64px;padding:26px 22px}.intro{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:0 0 18px}.intro h1{font-size:clamp(1.45rem,3vw,2rem);margin:0}.intro p{margin:5px 0 0;color:var(--muted)}.stage-label{white-space:nowrap;color:#ff9db2;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}.stat,.challenge,.notice{background:linear-gradient(145deg,#171729,#10101b);border:1px solid var(--line);border-radius:14px;padding:18px}.stat small,.muted{color:var(--muted)}.stat strong{display:block;font-size:1.7rem;color:#fff}.section-title{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 0 12px}.section-title h2{margin:0;font-size:1.25rem}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.challenge{position:relative;overflow:hidden}.challenge.active{border-color:var(--red);box-shadow:0 0 25px #ff31551c}.challenge.locked{opacity:.48}.challenge.solved{border-color:#2e9d77}.topline{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:.8rem}.challenge h3{margin:10px 0 5px}.tag{color:#ff91aa;font-size:.75rem;text-transform:uppercase;letter-spacing:.1em}.points{color:#ffd0dc;font-weight:700}.challenge p{color:var(--muted);min-height:48px}.answer{display:flex;gap:8px;margin-top:14px}.answer input{min-width:0;flex:1;background:#090912;border:1px solid #51405e;color:white;padding:12px;border-radius:8px}.answer input:focus{outline:2px solid #b72d83}.btn{border:0;background:linear-gradient(100deg,#ff3155,#b72d83);color:white;padding:11px 16px;border-radius:8px;font-weight:800;cursor:pointer}.btn.secondary{background:#29243a;border:1px solid #51405e}.btn:disabled{opacity:.5;cursor:not-allowed}.notice{margin:16px 0;border-color:#6b3148}.notice.success{border-color:#267e62}.notice.hint{border-color:#79602b}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.footer{text-align:center;color:#77758b;padding:30px 16px;font-size:.8rem;border-top:1px solid #30243d}.footer strong{color:#ff91aa}code{color:#ff9db2;overflow-wrap:anywhere}.rules{color:var(--muted)}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.intro{align-items:start;flex-direction:column}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:1.3rem}.answer{flex-direction:column}.answer .btn{width:100%}main{padding:20px 14px}}
+
+</style></head>
+<body>
+<header class="hero"><img src="/static/ctf6-banner.png" alt="CTF 6 — hacker de capuz segurando uma bandeira vermelha diante de uma cidade neon, com a marca Saraiva Digital"></header>
+<main>
+{% if flash_msg %}<div class="notice {{ flash_msg[0] }}" role="status">{{ flash_msg[1] }}</div>{% endif %}
+<div class="intro"><div><h1>Os seis desafios</h1><p>Siga as pistas, resolva as etapas em sequência e conquiste a flag final.</p></div><span class="stage-label">{{ 'Campanha concluída' if completed else 'Etapa ' ~ stage ~ ' de 6' }}</span></div>
+<div class="stats"><div class="stat"><small>PONTUAÇÃO</small><strong>{{ score }}</strong></div><div class="stat"><small>DESAFIOS CONCLUÍDOS</small><strong>{{ solved|length }}/6</strong></div><div class="stat"><small>TENTATIVAS</small><strong>{{ attempts }}</strong></div></div>
+{% if completed %}<section class="notice success"><h2>🏆 Protocolo concluído!</h2><p>Você completou os seis desafios e capturou a flag final: <code>CTF6{Bom Trabalho!}</code></p></section>{% else %}
+<div class="section-title"><h2>Campanha de desafios</h2><span class="muted">As etapas são liberadas em sequência</span></div>
+<div class="grid">
+{% for c in challenges %}
+{% set is_solved = c.id in solved %}{% set is_active = c.id == stage and not is_solved %}{% set is_locked = c.id > stage %}
+<article class="challenge {{ 'solved' if is_solved else ('active' if is_active else ('locked' if is_locked else '') ) }}">
+<div class="topline"><span>DESAFIO 0{{ c.id }}</span><span class="points">{{ c.points }} pontos</span></div>
+<div class="tag">{{ c.category }}</div><h3>{{ c.name }} {% if is_solved %}✓{% elif is_locked %}🔒{% endif %}</h3>
+<p>{{ c.description if not is_locked else 'Conclua os desafios anteriores para liberar esta etapa.' }}</p>
+{% if is_active %}
+<form class="answer" action="/submit" method="post"><input type="hidden" name="challenge_id" value="{{ c.id }}"><input name="answer" placeholder="Digite a flag desta etapa" autocomplete="off" autocapitalize="off" spellcheck="false" required aria-label="Flag do desafio {{ c.id }}"><button class="btn">VALIDAR FLAG</button></form>
+<div class="actions"><form action="/hint/{{ c.id }}" method="post"><button class="btn secondary" type="submit">Ver próxima dica (−50 pontos)</button></form></div>
+{% elif is_solved %}<small style="color:var(--green)">DESAFIO CONCLUÍDO</small>{% else %}<small class="muted">BLOQUEADO</small>{% endif %}
+</article>{% endfor %}
+</div>{% endif %}
+<div class="section-title"><h2>Regras do laboratório</h2></div><section class="notice rules"><ul><li>Ambiente educacional local: teste somente este laboratório.</li><li>As flags devem ser enviadas no formato <code>CTF6{...}</code>.</li><li>Cada dica utilizada desconta 50 pontos da pontuação daquele desafio.</li><li>O progresso é mantido na sessão do navegador.</li><li>As vulnerabilidades são intencionais e usam apenas dados fictícios.</li></ul><form action="/reset" method="post"><button class="btn secondary" type="submit">Reiniciar campanha</button></form></section>
+</main><footer class="footer">CTF 6 · THE RED FLAG PROTOCOL · <strong>by Saraiva Digital</strong> · Treine • Explore • Capture a flag</footer>
+</body></html>

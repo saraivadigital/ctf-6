@@ -1,0 +1,9 @@
+services:
+  ctf6:
+    build: .
+    container_name: ctf6-lab
+    ports:
+      - "8666:5000"
+    environment:
+      - SECRET_KEY=change-this-local-secret-before-sharing
+    restart: unless-stopped
